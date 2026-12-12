@@ -908,3 +908,306 @@ pre {
   margin-top: 2rem;
   font-weight: 600;
 }
+
+/* =====================================================================
+   Ergonomía
+   - Móvil: la navegación vive abajo, donde llega el pulgar, y está siempre visible.
+   - Todos los objetivos táctiles miden al menos 44 px.
+   - Las tarjetas enteras son clicables (objetivo grande, menos puntería con ratón y dedo).
+   - Lo secundario se pliega en móvil para ahorrar scroll.
+   ===================================================================== */
+
+/* Enlaces sueltos con altura táctil suficiente. */
+.links a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 2.75rem;
+}
+
+/* Tarjeta de proyecto clicable: el enlace del título se estira sobre toda la tarjeta. */
+.project {
+  position: relative;
+}
+
+.project h3 a::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+}
+
+.project .links {
+  position: relative;
+  z-index: 1;
+}
+
+@media (hover: hover) {
+  .project:hover h3 a {
+    text-decoration: underline;
+    text-decoration-color: var(--accent);
+    text-decoration-thickness: 2px;
+    text-underline-offset: 4px;
+  }
+}
+
+/* Proyectos pequeños: cada elemento entero es clicable. */
+.others li {
+  position: relative;
+  margin: -0.75rem;
+  padding: 0.75rem;
+  border-radius: 4px;
+  transition: background-color 150ms;
+}
+
+.others a::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+}
+
+@media (hover: hover) {
+  .others li:hover {
+    background: var(--raised);
+  }
+}
+
+/* Lista plegable de proyectos pequeños. Abierta por defecto en escritorio (js/main.js). */
+.more {
+  margin-top: 3rem;
+  border-top: 1px solid var(--rule);
+  padding-top: 1.5rem;
+}
+
+.more summary {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 0 1rem;
+  min-height: 3.5rem;
+  padding: 0.75rem 1rem;
+  border: 1px solid var(--rule);
+  border-radius: 4px;
+  cursor: pointer;
+  list-style: none;
+  transition: border-color 150ms;
+}
+
+.more summary::-webkit-details-marker {
+  display: none;
+}
+
+.more summary::after {
+  content: "Mostrar";
+  grid-column: 2;
+  grid-row: 1 / span 2;
+  color: var(--accent);
+  font-weight: 600;
+}
+
+.more[open] summary::after {
+  content: "Ocultar";
+}
+
+.more summary:hover {
+  border-color: var(--ink);
+}
+
+.more-title {
+  font-size: 1.125rem;
+  font-weight: 700;
+}
+
+.more-hint {
+  font-size: 0.95rem;
+}
+
+.more .others {
+  margin-top: 2rem;
+}
+
+@media (min-width: 64rem) {
+  .more {
+    margin-top: 4rem;
+    padding-top: 3rem;
+  }
+
+  .more summary {
+    padding-inline: 0;
+    border: 0;
+  }
+}
+
+/* Barra inferior en móvil y tableta. */
+.thumb-bar {
+  display: none;
+}
+
+@media (max-width: 63.999rem) {
+  body {
+    padding-bottom: calc(3.75rem + env(safe-area-inset-bottom));
+  }
+
+  .site-nav,
+  .thumb-bar {
+    position: fixed;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    z-index: 40;
+    padding-bottom: env(safe-area-inset-bottom);
+    border-top: 1px solid var(--rule);
+    background: color-mix(in srgb, var(--paper) 94%, transparent);
+    -webkit-backdrop-filter: blur(12px);
+    backdrop-filter: blur(12px);
+  }
+
+  .site-nav ul {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 0;
+    margin: 0;
+    font-size: 0.9rem;
+  }
+
+  .site-nav a {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 3.75rem;
+    padding: 0 0.25rem;
+    border-radius: 0;
+    text-align: center;
+  }
+
+  /* En la barra inferior, la sección actual se marca con una línea arriba. */
+  .site-nav a[aria-current] {
+    text-decoration: none;
+    box-shadow: inset 0 2px 0 var(--accent);
+    font-weight: 600;
+  }
+
+  .site-header .container {
+    padding-block: 0.875rem;
+  }
+
+  /* En los casos de estudio la barra inferior es: volver y siguiente. */
+  .case-page .site-nav {
+    display: none;
+  }
+
+  .thumb-bar {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .thumb-bar a {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    min-height: 3.75rem;
+    padding: 0.25rem 1.25rem;
+    text-decoration: none;
+    line-height: 1.25;
+  }
+
+  .thumb-bar a + a {
+    align-items: flex-end;
+    text-align: right;
+    border-left: 1px solid var(--rule);
+  }
+
+  .thumb-bar .label {
+    font-size: 0.8rem;
+    color: var(--muted);
+  }
+
+  .thumb-bar .target {
+    font-weight: 600;
+    color: var(--accent);
+  }
+
+  /* Ya están en la barra: no repetirlos en la página. */
+  .case-back,
+  .case-nav {
+    display: none;
+  }
+
+  .site-footer {
+    margin-top: 4rem;
+  }
+}
+
+/* Menos aire vertical en pantallas pequeñas: menos scroll. */
+@media (max-width: 39.999rem) {
+  .intro {
+    gap: 1.5rem;
+    padding-top: 1.75rem;
+    padding-bottom: 3rem;
+  }
+
+  .intro-lead {
+    margin-top: 1.25rem;
+  }
+
+  .intro-status {
+    margin-top: 1rem;
+  }
+
+  .intro-actions {
+    margin-top: 1.5rem;
+  }
+
+  .section {
+    padding-block: 3rem;
+  }
+
+  .section > .container {
+    gap: 1.5rem;
+  }
+
+  .project {
+    padding-block: 1.75rem;
+  }
+
+  .project-summary {
+    margin-top: 0.75rem;
+  }
+
+  .project .links {
+    margin-top: 0.5rem;
+  }
+
+  .case-head {
+    gap: 2rem;
+    padding-top: 1.75rem;
+    padding-bottom: 2rem;
+  }
+
+  /* Datos del proyecto en dos columnas para que ocupen la mitad de alto. */
+  .case-facts {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 0.875rem 1.25rem;
+  }
+
+  .case-facts div,
+  .case-facts div:first-child {
+    padding: 0;
+  }
+
+  .case-body section {
+    padding-top: 2.25rem;
+  }
+}
+
+/* Objetivos que se quedaban por debajo de 44 px. */
+.site-name,
+.site-footer .link,
+.email {
+  display: inline-flex;
+  align-items: center;
+  min-height: 2.75rem;
+}
+
+.links {
+  row-gap: 0;
+}

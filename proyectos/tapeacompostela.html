@@ -2,7 +2,7 @@
 <html lang="es">
   <head>
     <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
     <title>TapeaCompostela | Adrián Quiroga Linares</title>
     <meta name="description" content="API REST con Spring Boot, PostgreSQL y Keycloak para los bares de tapas de Santiago." />
     <link rel="canonical" href="https://adrianql5.github.io/proyectos/tapeacompostela.html" />
@@ -17,7 +17,7 @@
     <meta property="og:url" content="https://adrianql5.github.io/proyectos/tapeacompostela.html" />
     <script src="../js/main.js" defer></script>
   </head>
-  <body>
+  <body class="case-page">
     <a class="skip-link" href="#contenido">Saltar al contenido</a>
 
     <header class="site-header">
@@ -37,7 +37,7 @@
     <main id="contenido" tabindex="-1">
       <article>
         <div class="container case-back">
-          <a class="link small" href="../#proyectos">Volver a proyectos</a>
+          <a class="link small" href="../#proyectos" data-back>Volver a proyectos</a>
         </div>
 
         <div class="container case-head">
@@ -119,12 +119,17 @@
           </div>
 
           <nav class="case-nav" aria-label="Más proyectos">
-            <a class="link" href="../#proyectos">Volver a proyectos</a>
+            <a class="link" href="../#proyectos" data-back>Volver a proyectos</a>
             <p><span class="muted">Siguiente: </span><a class="link strong" href="apuntesweb.html">ApuntesWeb</a></p>
           </nav>
         </div>
       </article>
     </main>
+
+    <nav class="thumb-bar" aria-label="Navegación entre proyectos">
+      <a href="../#proyectos" data-back><span class="label">Volver a</span><span class="target">Proyectos</span></a>
+      <a href="apuntesweb.html"><span class="label">Siguiente</span><span class="target">ApuntesWeb</span></a>
+    </nav>
 
     <footer class="site-footer">
       <div class="container">

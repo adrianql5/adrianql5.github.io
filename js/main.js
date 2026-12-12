@@ -52,3 +52,28 @@ if (sections.length && 'IntersectionObserver' in window) {
     { passive: true },
   );
 }
+
+// En escritorio, la lista de proyectos pequeños sale abierta: hacer scroll cuesta poco.
+// En móvil sale plegada para no alargar la página.
+if (window.matchMedia('(min-width: 64rem)').matches) {
+  document.querySelectorAll('[data-open-wide]').forEach((d) => (d.open = true));
+}
+
+// «Volver a proyectos»: si vienes de la portada, vuelve atrás en el historial para
+// aparecer en el mismo punto de la lista en vez de al principio de la sección.
+document.querySelectorAll('[data-back]').forEach((link) => {
+  link.addEventListener('click', (e) => {
+    if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || e.button !== 0) return;
+    let ref;
+    try {
+      ref = new URL(document.referrer);
+    } catch {
+      return;
+    }
+    const home = new URL(link.getAttribute('href'), location.href);
+    if (ref.origin === home.origin && ref.pathname === home.pathname && history.length > 1) {
+      e.preventDefault();
+      history.back();
+    }
+  });
+});
