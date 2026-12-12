@@ -33,6 +33,8 @@ jobs:
         run: |
           mkdir _site
           cp -r index.html 404.html favicon.svg .nojekyll css js fonts img proyectos _site/
+          # Cada despliegue cambia la URL del CSS y el JS para que el navegador no use la versión en caché.
+          find _site -name '*.html' -exec sed -i "s/?v=dev/?v=${GITHUB_SHA::7}/g" {} +
 
       - name: Upload Pages artifact
         uses: actions/upload-pages-artifact@v3
