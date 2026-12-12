@@ -1,0 +1,139 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>TapeaCompostela | Adrián Quiroga Linares</title>
+    <meta name="description" content="API REST con Spring Boot, PostgreSQL y Keycloak para los bares de tapas de Santiago." />
+    <link rel="canonical" href="https://adrianql5.github.io/proyectos/tapeacompostela.html" />
+    <meta name="theme-color" media="(prefers-color-scheme: light)" content="#f4f5f6" />
+    <meta name="theme-color" media="(prefers-color-scheme: dark)" content="#0f1418" />
+    <link rel="icon" href="../favicon.svg" type="image/svg+xml" />
+    <link rel="preload" href="../fonts/next-latin.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="stylesheet" href="../css/style.css" />
+    <meta property="og:type" content="article" />
+    <meta property="og:title" content="TapeaCompostela, de Adrián Quiroga Linares" />
+    <meta property="og:description" content="API REST con Spring Boot, PostgreSQL y Keycloak para los bares de tapas de Santiago." />
+    <meta property="og:url" content="https://adrianql5.github.io/proyectos/tapeacompostela.html" />
+    <script src="../js/main.js" defer></script>
+  </head>
+  <body>
+    <a class="skip-link" href="#contenido">Saltar al contenido</a>
+
+    <header class="site-header">
+      <div class="container">
+        <a class="site-name" href="../">Adrián Quiroga Linares</a>
+        <nav class="site-nav" aria-label="Secciones">
+          <ul>
+            <li><a href="../#proyectos" aria-current="true">Proyectos</a></li>
+            <li><a href="../#trayectoria">Trayectoria</a></li>
+            <li><a href="../#sobre-mi">Sobre mí</a></li>
+            <li><a href="../#contacto">Contacto</a></li>
+          </ul>
+        </nav>
+      </div>
+    </header>
+
+    <main id="contenido" tabindex="-1">
+      <article>
+        <div class="container case-back">
+          <a class="link small" href="../#proyectos">Volver a proyectos</a>
+        </div>
+
+        <div class="container case-head">
+          <header>
+            <h1>TapeaCompostela</h1>
+            <p class="case-lead">Una API REST para los bares de tapas de Santiago: reseñas, puntos por cada visita y recompensas que el dueño valida escaneando un QR.</p>
+            <p class="links">
+            <a class="link" href="https://github.com/adrianql5/TapeaCompostela">Código en GitHub</a>
+            </p>
+          </header>
+          <dl class="case-facts">
+          <div>
+            <dt>Cuándo</dt>
+            <dd>Septiembre a noviembre de 2026</dd>
+          </div>
+          <div>
+            <dt>Dónde</dt>
+            <dd>Asignatura de Ingeniería de Servicios, USC</dd>
+          </div>
+          <div>
+            <dt>Equipo</dt>
+            <dd>2 personas</dd>
+          </div>
+          <div>
+            <dt>Tecnologías</dt>
+            <dd>Java 25, Spring Boot, PostgreSQL, Keycloak (OIDC), Docker</dd>
+          </div>
+          </dl>
+        </div>
+
+        <div class="container">
+          <div class="case-body">
+        <section>
+          <h2>Qué es</h2>
+          <div class="prose">
+            <p>Los clientes buscan locales en un mapa, escriben reseñas y suman puntos con cada visita. Con esos puntos canjean recompensas, y el dueño del local valida el canje escaneando un QR firmado. Sobre la API hay dos webs: una para clientes y otra para propietarios.</p>
+          </div>
+        </section>
+
+        <section>
+          <h2>Cómo está montado</h2>
+          <div class="prose">
+            <ul>
+              <li>Al arrancar, Spring Boot levanta PostgreSQL con Docker Compose y carga datos de prueba: 20 locales, 13 usuarios y algunos canjes.</li>
+              <li>La autenticación funciona de dos formas. Por defecto la API emite sus propios tokens; con el perfil <code class="inline-code">oidc</code> los emite Keycloak y la API solo comprueba la firma.</li>
+              <li>La documentación de la API se genera con Swagger UI.</li>
+              <li>Para la presentación, un script lo arranca todo, abre un túnel HTTPS con Cloudflare y actualiza los QR de las diapositivas con la nueva dirección, para que el público pudiera probarla desde el móvil.</li>
+            </ul>
+          </div>
+        </section>
+
+        <section>
+          <h2>El fallo que encontré</h2>
+          <div class="prose">
+            <p>Para canjear una recompensa, la API leía el saldo del usuario, comprobaba que llegaba y guardaba el nuevo valor. Si el mismo usuario manda dos canjes en el mismo instante, las dos transacciones leen el saldo antiguo y una de las restas se pierde: gasta los mismos puntos dos veces.</p>
+            <p>La solución es que la comprobación y la resta sean una sola operación en la base de datos, o bloquear la fila del usuario mientras dura el canje:</p>
+            <figure>
+              <pre><code>UPDATE users
+   SET points = points - :coste
+ WHERE id = :usuario
+   AND points &gt;= :coste;
+-- 0 filas afectadas = saldo insuficiente</code></pre>
+              <figcaption>Si dos canjes llegan a la vez, el segundo ya ve el saldo descontado.</figcaption>
+            </figure>
+          </div>
+        </section>
+
+        <section>
+          <h2>Límites conocidos</h2>
+          <div class="prose">
+            <p>Están documentados en el README:</p>
+            <ul>
+              <li>Los puntos son un único saldo, así que los ganados en un bar se pueden gastar en otro de un dueño distinto. Habría que guardarlos por local.</li>
+              <li>Los tokens se guardan en <code class="inline-code">localStorage</code>, así que un fallo de XSS permitiría robarlos. El refresh token debería ir en una cookie <code class="inline-code">HttpOnly</code>.</li>
+              <li>Solo funciona en local y por HTTP. Para usarla de verdad hace falta desplegarla con HTTPS.</li>
+            </ul>
+          </div>
+        </section>
+          </div>
+
+          <nav class="case-nav" aria-label="Más proyectos">
+            <a class="link" href="../#proyectos">Volver a proyectos</a>
+            <p><span class="muted">Siguiente: </span><a class="link strong" href="apuntesweb.html">ApuntesWeb</a></p>
+          </nav>
+        </div>
+      </article>
+    </main>
+
+    <footer class="site-footer">
+      <div class="container">
+        <p>Adrián Quiroga Linares, <span data-year>2026</span>.</p>
+        <p>
+          Hecha con HTML, CSS y JavaScript.
+          <a class="link" href="https://github.com/adrianql5/adrianql5.github.io">Ver el código</a>
+        </p>
+      </div>
+    </footer>
+  </body>
+</html>

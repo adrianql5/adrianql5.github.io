@@ -1,0 +1,137 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>CaminoVivo | Adrián Quiroga Linares</title>
+    <meta name="description" content="Data lake para peregrinos del Camino de Santiago. Ganador del reto de Grafana Labs en HackUDC 2026." />
+    <link rel="canonical" href="https://adrianql5.github.io/proyectos/caminovivo.html" />
+    <meta name="theme-color" media="(prefers-color-scheme: light)" content="#f4f5f6" />
+    <meta name="theme-color" media="(prefers-color-scheme: dark)" content="#0f1418" />
+    <link rel="icon" href="../favicon.svg" type="image/svg+xml" />
+    <link rel="preload" href="../fonts/next-latin.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="stylesheet" href="../css/style.css" />
+    <meta property="og:type" content="article" />
+    <meta property="og:title" content="CaminoVivo, de Adrián Quiroga Linares" />
+    <meta property="og:description" content="Data lake para peregrinos del Camino de Santiago. Ganador del reto de Grafana Labs en HackUDC 2026." />
+    <meta property="og:url" content="https://adrianql5.github.io/proyectos/caminovivo.html" />
+    <script src="../js/main.js" defer></script>
+  </head>
+  <body>
+    <a class="skip-link" href="#contenido">Saltar al contenido</a>
+
+    <header class="site-header">
+      <div class="container">
+        <a class="site-name" href="../">Adrián Quiroga Linares</a>
+        <nav class="site-nav" aria-label="Secciones">
+          <ul>
+            <li><a href="../#proyectos" aria-current="true">Proyectos</a></li>
+            <li><a href="../#trayectoria">Trayectoria</a></li>
+            <li><a href="../#sobre-mi">Sobre mí</a></li>
+            <li><a href="../#contacto">Contacto</a></li>
+          </ul>
+        </nav>
+      </div>
+    </header>
+
+    <main id="contenido" tabindex="-1">
+      <article>
+        <div class="container case-back">
+          <a class="link small" href="../#proyectos">Volver a proyectos</a>
+        </div>
+
+        <div class="container case-head">
+          <header>
+            <h1>CaminoVivo</h1>
+            <p class="case-lead">Un data lake para peregrinos: el tiempo, los albergues, las fuentes y la agenda cultural de Galicia, juntos en un panel de Grafana.</p>
+            <p class="links">
+            <a class="link" href="https://github.com/adrianql5/CaminoVivo">Código en GitHub</a>
+            </p>
+          </header>
+          <dl class="case-facts">
+          <div>
+            <dt>Cuándo</dt>
+            <dd>Febrero de 2026</dd>
+          </div>
+          <div>
+            <dt>Dónde</dt>
+            <dd>HackUDC 2026, A Coruña</dd>
+          </div>
+          <div>
+            <dt>Equipo</dt>
+            <dd>4 personas</dd>
+          </div>
+          <div>
+            <dt>Mi parte</dt>
+            <dd>Ingesta de datos y despliegue</dd>
+          </div>
+          <div>
+            <dt>Resultado</dt>
+            <dd>Ganador del reto de Grafana Labs</dd>
+          </div>
+          <div>
+            <dt>Tecnologías</dt>
+            <dd>Python, MariaDB, Grafana, Docker</dd>
+          </div>
+          </dl>
+        </div>
+
+        <div class="container">
+          <div class="case-body">
+        <section>
+          <h2>El problema</h2>
+          <div class="prose">
+            <p>Un peregrino que quiere saber si mañana llueve en su etapa, dónde está el próximo albergue o qué fiesta hay en el pueblo tiene que buscarlo en varias webs. Los datos son públicos, pero cada uno está en un sitio y en un formato distinto.</p>
+          </div>
+        </section>
+
+        <section>
+          <h2>Lo que hice</h2>
+          <div class="prose">
+            <p>Me encargué de traer los datos y de que todo arrancase sin pasos manuales. Integré seis fuentes públicas con scripts de Python:</p>
+            <ul>
+              <li>La previsión de MeteoGalicia (temperatura, lluvia, viento y estado del cielo), desde su API.</li>
+              <li>Los datos históricos de sus estaciones meteorológicas, con scraping de su web.</li>
+              <li>Los eventos culturales de toda Galicia, desde la API de Cultura.gal.</li>
+              <li>Las rutas del Camino en KML y los albergues y fuentes de agua en CSV, de la Xunta.</li>
+            </ul>
+            <p>Todo acaba en MariaDB. Con <code class="inline-code">docker compose up --build</code> se levanta la base de datos ya cargada y Grafana con la fuente de datos y los paneles configurados, sin tocar nada a mano.</p>
+          </div>
+        </section>
+
+        <section>
+          <h2>Cómo fluyen los datos</h2>
+          <div class="prose">
+            <ol>
+              <li>Los scripts de Python descargan o extraen cada fuente y la guardan como CSV o SQL.</li>
+              <li>MariaDB carga el esquema y esos datos al arrancar el contenedor.</li>
+              <li>Grafana lee de MariaDB y muestra mapas, series temporales y tablas, filtrables por camino.</li>
+              <li>Una web sencilla incrusta los paneles según el camino y la capa que elija el peregrino.</li>
+            </ol>
+            <figure class="shot">
+              <a href="../img/caminovivo.jpg"><img src="../img/caminovivo.jpg" alt="Panel de Grafana de CaminoVivo: un mapa de Galicia con las rutas del Camino y los albergues, y cuatro mapas de calor de temperatura, humedad, viento y precipitación." width="1600" height="930" loading="lazy" /></a>
+              <figcaption>El panel principal: albergues y rutas a la izquierda, el tiempo por zonas a la derecha.</figcaption>
+            </figure>
+          </div>
+        </section>
+          </div>
+
+          <nav class="case-nav" aria-label="Más proyectos">
+            <a class="link" href="../#proyectos">Volver a proyectos</a>
+            <p><span class="muted">Siguiente: </span><a class="link strong" href="tapeacompostela.html">TapeaCompostela</a></p>
+          </nav>
+        </div>
+      </article>
+    </main>
+
+    <footer class="site-footer">
+      <div class="container">
+        <p>Adrián Quiroga Linares, <span data-year>2026</span>.</p>
+        <p>
+          Hecha con HTML, CSS y JavaScript.
+          <a class="link" href="https://github.com/adrianql5/adrianql5.github.io">Ver el código</a>
+        </p>
+      </div>
+    </footer>
+  </body>
+</html>

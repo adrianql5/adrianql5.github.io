@@ -1,0 +1,117 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>ApuntesWeb | Adrián Quiroga Linares</title>
+    <meta name="description" content="Web con los apuntes de Ingeniería Informática de la USC, generada desde Obsidian. Más de 400 visitas a la semana." />
+    <link rel="canonical" href="https://adrianql5.github.io/proyectos/apuntesweb.html" />
+    <meta name="theme-color" media="(prefers-color-scheme: light)" content="#f4f5f6" />
+    <meta name="theme-color" media="(prefers-color-scheme: dark)" content="#0f1418" />
+    <link rel="icon" href="../favicon.svg" type="image/svg+xml" />
+    <link rel="preload" href="../fonts/next-latin.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="stylesheet" href="../css/style.css" />
+    <meta property="og:type" content="article" />
+    <meta property="og:title" content="ApuntesWeb, de Adrián Quiroga Linares" />
+    <meta property="og:description" content="Web con los apuntes de Ingeniería Informática de la USC, generada desde Obsidian. Más de 400 visitas a la semana." />
+    <meta property="og:url" content="https://adrianql5.github.io/proyectos/apuntesweb.html" />
+    <script src="../js/main.js" defer></script>
+  </head>
+  <body>
+    <a class="skip-link" href="#contenido">Saltar al contenido</a>
+
+    <header class="site-header">
+      <div class="container">
+        <a class="site-name" href="../">Adrián Quiroga Linares</a>
+        <nav class="site-nav" aria-label="Secciones">
+          <ul>
+            <li><a href="../#proyectos" aria-current="true">Proyectos</a></li>
+            <li><a href="../#trayectoria">Trayectoria</a></li>
+            <li><a href="../#sobre-mi">Sobre mí</a></li>
+            <li><a href="../#contacto">Contacto</a></li>
+          </ul>
+        </nav>
+      </div>
+    </header>
+
+    <main id="contenido" tabindex="-1">
+      <article>
+        <div class="container case-back">
+          <a class="link small" href="../#proyectos">Volver a proyectos</a>
+        </div>
+
+        <div class="container case-head">
+          <header>
+            <h1>ApuntesWeb</h1>
+            <p class="case-lead">Mis apuntes de la carrera publicados como web, con buscador y PDF por asignatura. Tiene más de 400 visitas a la semana, sobre todo de alumnos de 2.º y 3.º.</p>
+            <p class="links">
+            <a class="link" href="https://adrianql5.github.io/ApuntesWeb/">Abrir la web</a>
+            <a class="link" href="https://github.com/adrianql5/ApuntesWeb">Código en GitHub</a>
+            </p>
+          </header>
+          <dl class="case-facts">
+          <div>
+            <dt>Cuándo</dt>
+            <dd>Desde 2024</dd>
+          </div>
+          <div>
+            <dt>Equipo</dt>
+            <dd>Solo</dd>
+          </div>
+          <div>
+            <dt>Uso</dt>
+            <dd>417 visitas entre el 30 de noviembre y el 7 de diciembre de 2026, según GoatCounter</dd>
+          </div>
+          <div>
+            <dt>Tecnologías</dt>
+            <dd>Node.js, KaTeX, Puppeteer, GitHub Actions y Pages</dd>
+          </div>
+          </dl>
+        </div>
+
+        <div class="container">
+          <div class="case-body">
+        <section>
+          <h2>Por qué existe</h2>
+          <div class="prose">
+            <p>Tomo los apuntes en Obsidian para estudiar. Al principio los subía a un repositorio por curso; cuando ya eran demasiados repositorios, los junté en una sola web.</p>
+          </div>
+        </section>
+
+        <section>
+          <h2>Cómo funciona</h2>
+          <div class="prose">
+            <p>La web la genera un programa propio en Node.js a partir de las notas de Obsidian:</p>
+            <ul>
+              <li>Convierte las fórmulas en LaTeX, los avisos y las imágenes incrustadas a HTML. Las fórmulas se renderizan con KaTeX al generar la web, no en el navegador.</li>
+              <li>Genera un PDF por asignatura con Chrome. Si pasa de 45 MB, reduce las imágenes y, si aun así no cabe, lo divide por temas.</li>
+              <li>Cada día a las 21:00 comprueba si he cambiado alguna nota. Si llevan media hora sin tocarse, genera la web, hace commit y la publica; si no hay red, deshace los cambios y lo intenta al día siguiente.</li>
+              <li>Junto a cada párrafo hay un botón para avisar de una errata. Abre un issue en GitHub con el texto citado, y el párrafo queda marcado mientras el issue siga abierto.</li>
+            </ul>
+            <figure class="shot">
+              <a href="../img/apuntesweb.jpg"><img src="../img/apuntesweb.jpg" alt="Una página de ApuntesWeb: índice de asignaturas a la izquierda, el tema de Sistemas Operativos en el centro con un diagrama, y la tabla de contenidos a la derecha." width="1600" height="880" loading="lazy" /></a>
+              <figcaption>Un tema de Sistemas Operativos, con el índice del curso y la tabla de contenidos.</figcaption>
+            </figure>
+          </div>
+        </section>
+          </div>
+
+          <nav class="case-nav" aria-label="Más proyectos">
+            <a class="link" href="../#proyectos">Volver a proyectos</a>
+            <p><span class="muted">Siguiente: </span><a class="link strong" href="caminovivo.html">CaminoVivo</a></p>
+          </nav>
+        </div>
+      </article>
+    </main>
+
+    <footer class="site-footer">
+      <div class="container">
+        <p>Adrián Quiroga Linares, <span data-year>2026</span>.</p>
+        <p>
+          Hecha con HTML, CSS y JavaScript.
+          <a class="link" href="https://github.com/adrianql5/adrianql5.github.io">Ver el código</a>
+        </p>
+      </div>
+    </footer>
+  </body>
+</html>

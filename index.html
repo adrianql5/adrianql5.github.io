@@ -1,17 +1,352 @@
 <!doctype html>
 <html lang="es">
   <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Adrián Quiroga Linares | Backend, datos y cloud</title>
     <meta
       name="description"
-      content="Portfolio de Adrián Quiroga Linares: software, sistemas, Linux, herramientas y proyectos de ingeniería informática."
+      content="Estudiante de último curso de Ingeniería Informática en la USC. Backend, ingeniería de datos y cloud. Proyectos, trayectoria y contacto."
     />
-    <meta name="theme-color" content="#eeece6" />
-    <title>Adrián Quiroga | Portfolio</title>
+    <meta name="author" content="Adrián Quiroga Linares" />
+    <link rel="canonical" href="https://adrianql5.github.io/" />
+    <meta name="theme-color" media="(prefers-color-scheme: light)" content="#f4f5f6" />
+    <meta name="theme-color" media="(prefers-color-scheme: dark)" content="#0f1418" />
+    <link rel="icon" href="favicon.svg" type="image/svg+xml" />
+    <link rel="preload" href="fonts/next-latin.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="stylesheet" href="css/style.css" />
+
+    <meta property="og:type" content="profile" />
+    <meta property="og:locale" content="es_ES" />
+    <meta property="og:title" content="Adrián Quiroga Linares" />
+    <meta property="og:description" content="Backend, ingeniería de datos y cloud. Último curso de Ingeniería Informática en la USC." />
+    <meta property="og:url" content="https://adrianql5.github.io/" />
+    <meta property="og:image" content="https://adrianql5.github.io/img/profile.jpg" />
+    <meta name="twitter:card" content="summary" />
+
+    <script>
+      // Los enlaces de la versión anterior usaban rutas con almohadilla (#/proyectos, #/proyectos/caminovivo).
+      (function () {
+        var h = location.hash;
+        if (h.indexOf('#/') !== 0) return;
+        var parts = h.slice(2).split('/');
+        if (parts[0] === 'proyectos' && parts[1]) location.replace('proyectos/' + parts[1] + '.html');
+        else history.replaceState(null, '', parts[0] ? '#' + parts[0] : location.pathname);
+      })();
+    </script>
+    <script src="js/main.js" defer></script>
   </head>
   <body>
-    <div id="root"></div>
-    <script type="module" src="/src/main.tsx"></script>
+    <a class="skip-link" href="#contenido">Saltar al contenido</a>
+
+    <header class="site-header">
+      <div class="container">
+        <a class="site-name" href="./">Adrián Quiroga Linares</a>
+        <nav class="site-nav" aria-label="Secciones">
+          <ul>
+            <li><a href="#proyectos">Proyectos</a></li>
+            <li><a href="#trayectoria">Trayectoria</a></li>
+            <li><a href="#sobre-mi">Sobre mí</a></li>
+            <li><a href="#contacto">Contacto</a></li>
+          </ul>
+        </nav>
+      </div>
+    </header>
+
+    <main id="contenido" tabindex="-1">
+      <div class="container intro">
+        <img
+          class="intro-photo"
+          src="img/profile.jpg"
+          alt="Adrián en el andén de la estación de tren de Santiago."
+          width="640"
+          height="640"
+          fetchpriority="high"
+        />
+        <div class="intro-text">
+          <h1>Adrián Quiroga<br />Linares</h1>
+          <p class="intro-lead">
+            Estudio el último curso de Ingeniería Informática en la USC. Me centro en el backend, la ingeniería de datos y
+            el cloud.
+          </p>
+          <p class="intro-status muted">Busco prácticas a partir de marzo de 2027, en Santiago o alrededores.</p>
+          <div class="intro-actions">
+            <a class="button" href="mailto:adrianquiroga5@gmail.com">Escribirme un correo</a>
+            <span class="links">
+              <a class="link" href="https://github.com/adrianql5">GitHub</a>
+              <a class="link" href="https://www.linkedin.com/in/adrianquirogalinares/">LinkedIn</a>
+            </span>
+          </div>
+        </div>
+      </div>
+
+      <section class="section" id="proyectos" aria-labelledby="proyectos-titulo">
+        <div class="container">
+          <h2 class="section-title" id="proyectos-titulo">Proyectos</h2>
+          <div class="section-body">
+            <ol>
+              <li class="project">
+                <div class="project-head">
+                  <h3><a href="proyectos/caminovivo.html">CaminoVivo</a></h3>
+                  <p class="small muted">Febrero de 2026</p>
+                </div>
+                <p class="project-context muted">HackUDC 2026. <strong>Ganador del reto de Grafana Labs</strong></p>
+                <p class="project-summary">
+                  Un data lake para peregrinos: el tiempo, los albergues, las fuentes y la agenda cultural de Galicia,
+                  juntos en un panel de Grafana.
+                </p>
+                <p class="project-stack small muted">Equipo de 4. Python, MariaDB, Grafana, Docker.</p>
+                <p class="links">
+                  <a class="link strong" href="proyectos/caminovivo.html">Cómo lo hice</a>
+                  <a class="link" href="https://github.com/adrianql5/CaminoVivo">Código en GitHub</a>
+                </p>
+              </li>
+
+              <li class="project">
+                <div class="project-head">
+                  <h3><a href="proyectos/tapeacompostela.html">TapeaCompostela</a></h3>
+                  <p class="small muted">Septiembre a noviembre de 2026</p>
+                </div>
+                <p class="project-context muted">Ingeniería de Servicios, USC</p>
+                <p class="project-summary">
+                  Una API REST para los bares de tapas de Santiago: reseñas, puntos por cada visita y recompensas que el
+                  dueño valida escaneando un QR.
+                </p>
+                <p class="project-stack small muted">Equipo de 2. Java, Spring Boot, PostgreSQL, Keycloak, Docker.</p>
+                <p class="links">
+                  <a class="link strong" href="proyectos/tapeacompostela.html">Cómo lo hice</a>
+                  <a class="link" href="https://github.com/adrianql5/TapeaCompostela">Código en GitHub</a>
+                </p>
+              </li>
+
+              <li class="project">
+                <div class="project-head">
+                  <h3><a href="proyectos/apuntesweb.html">ApuntesWeb</a></h3>
+                  <p class="small muted">Desde 2024</p>
+                </div>
+                <p class="project-context muted">Proyecto personal</p>
+                <p class="project-summary">
+                  Mis apuntes de la carrera publicados como web, con buscador y PDF por asignatura. Tiene más de 400
+                  visitas a la semana, sobre todo de alumnos de 2.º y 3.º.
+                </p>
+                <p class="project-stack small muted">Solo. Node.js, JavaScript, HTML/CSS, GitHub Actions.</p>
+                <p class="links">
+                  <a class="link strong" href="proyectos/apuntesweb.html">Cómo lo hice</a>
+                  <a class="link" href="https://adrianql5.github.io/ApuntesWeb/">Abrir la web</a>
+                  <a class="link" href="https://github.com/adrianql5/ApuntesWeb">Código en GitHub</a>
+                </p>
+              </li>
+
+              <li class="project">
+                <div class="project-head">
+                  <h3>Sancho</h3>
+                  <p class="small muted">Noviembre de 2026</p>
+                </div>
+                <p class="project-context muted">
+                  Junction 2026, Finlandia.
+                  <strong>En un PR real, dejó la revisión humana en 42 de 1.392 líneas</strong>
+                </p>
+                <p class="project-summary">
+                  Una GitHub Action que revisa cada pull request y bloquea el merge hasta que una persona firma lo que ha
+                  encontrado. Un verificador sin IA descarta los hallazgos del modelo que no aparecen en el diff.
+                </p>
+                <p class="project-stack small muted">Equipo de 3. Python, GitHub Actions.</p>
+                <p class="links">
+                  <a class="link" href="https://github.com/adrianql5/sancho">Código en GitHub</a>
+                </p>
+              </li>
+
+              <li class="project">
+                <div class="project-head">
+                  <h3>EurostarsAD</h3>
+                  <p class="small muted">Abril de 2026</p>
+                </div>
+                <p class="project-context muted">
+                  Impacthon 2026. <strong>Seleccionado para presentarlo a Eurostars Hotels</strong>
+                </p>
+                <p class="project-summary">
+                  Segmenta a 200 clientes de una cadena hotelera y prepara 600 emails personalizados para antes, durante
+                  y después de la estancia.
+                </p>
+                <p class="project-stack small muted">Equipo de 6. Python.</p>
+                <p class="links">
+                  <a class="link" href="https://github.com/adrianql5/eurostarsAD">Código en GitHub</a>
+                </p>
+              </li>
+            </ol>
+
+            <h3 class="subsection-title">Prácticas y proyectos personales</h3>
+            <ul class="others">
+              <li>
+                <a class="link strong" href="https://github.com/adrianql5/Chat">Chat con Java RMI</a>
+                <p class="small muted">
+                  El servidor gestiona usuarios y amistades en PostgreSQL y pone en contacto a los clientes; los mensajes
+                  van directos entre ellos.
+                </p>
+              </li>
+              <li>
+                <a class="link strong" href="https://github.com/adrianql5/MiniTienda">MiniTienda</a>
+                <p class="small muted">
+                  Tienda de discos con Servlets y JSP. Un controlador frontal gestiona el catálogo, el carrito y el pago.
+                </p>
+              </li>
+              <li>
+                <a class="link strong" href="https://github.com/adrianql5/Xuntos">Xuntos</a>
+                <p class="small muted">
+                  Web en gallego para que los estudiantes compartan apuntes y hablen entre ellos. Node, Express,
+                  PostgreSQL y JWT, en equipo de 4.
+                </p>
+              </li>
+              <li>
+                <a class="link strong" href="https://github.com/adrianql5/Ixildu-hasiko-da-">Ixildu hasiko da!</a>
+                <p class="small muted">
+                  Base de datos para gestionar un cine, del modelo entidad-relación a las transacciones, con una
+                  aplicación encima.
+                </p>
+              </li>
+              <li>
+                <a class="link strong" href="https://github.com/adrianql5/Compilador-D">Analizador léxico de D</a>
+                <p class="small muted">
+                  En C: tabla de símbolos, sistema de entrada por bloques y reconocimiento de tokens de un subconjunto
+                  de D.
+                </p>
+              </li>
+              <li>
+                <a class="link strong" href="https://github.com/adrianql5/ShadersSea">ShadersSea</a>
+                <p class="small muted">
+                  Juego 3D en C++ y OpenGL 3.3: un faro defiende una isla de oleadas de barcos, con ciclo de día y noche.
+                </p>
+              </li>
+              <li>
+                <a class="link strong" href="https://github.com/adrianql5/Hyprland-for-MacOS">Hyprland en macOS</a>
+                <p class="small muted">
+                  Mi configuración de tiling para macOS. Usa SUPER como modificador y no Option, porque en un teclado
+                  español Option es la tecla que escribe @, # y |.
+                </p>
+              </li>
+              <li>
+                <a class="link strong" href="https://github.com/adrianql5/HyperDeb-Setup">HyperDeb Setup</a>
+                <p class="small muted">
+                  Guía para instalar Debian 13 desde cero, pensada para quien no lo ha hecho nunca, y un script que
+                  prepara el entorno.
+                </p>
+              </li>
+              <li>
+                <a class="link strong" href="https://github.com/adrianql5/Survivor-Project">Survivor Project</a>
+                <p class="small muted">
+                  Script que prepara un kit para usar sin conexión: un modelo de lenguaje local, la Wikipedia y los
+                  mapas de OpenStreetMap.
+                </p>
+              </li>
+              <li>
+                <a class="link strong" href="https://github.com/adrianql5/CasaAmelia">Casa Amelia</a>
+                <p class="small muted">
+                  La web del bar y ultramarinos de mi familia en Chantada, en gallego, castellano e inglés. Sin
+                  framework.
+                </p>
+              </li>
+            </ul>
+          </div>
+        </div>
+      </section>
+
+      <section class="section" id="trayectoria" aria-labelledby="trayectoria-titulo">
+        <div class="container">
+          <h2 class="section-title" id="trayectoria-titulo">Trayectoria</h2>
+          <div class="section-body">
+            <ol class="timeline">
+              <li>
+                <p class="small muted">2023 – 2027</p>
+                <div>
+                  <h3>Grado en Ingeniería Informática</h3>
+                  <p class="muted">Universidade de Santiago de Compostela</p>
+                  <p class="detail">
+                    Nota media de 7,53. Mis mejores notas: Administración de Sistemas y Redes (9,4), Gestión de
+                    Proyectos Informáticos (9,0), Computación Distribuida (8,7) y Arquitectura de Computadores (8,6). Este
+                    curso tengo Computación en la Nube, Almacenes y Minería de Datos, Ingeniería de Servicios y Sistemas
+                    Inteligentes.
+                  </p>
+                </div>
+              </li>
+              <li>
+                <p class="small muted">En curso</p>
+                <div>
+                  <h3>Trabajo de fin de grado</h3>
+                  <p class="muted">Universidade de Santiago de Compostela</p>
+                  <p class="detail">
+                    Una plataforma para peregrinos que reúne datos abiertos del Camino en un data lake, con Spring Boot,
+                    Kubernetes y un servidor MCP.
+                  </p>
+                </div>
+              </li>
+              <li>
+                <p class="small muted">Veranos de 2025 y 2026</p>
+                <div>
+                  <h3>Repartidor</h3>
+                  <p class="muted">Dulgalicia (Dulcesol), Lugo</p>
+                  <p class="detail">Carga, reparto y cobro a clientes por las provincias de A Coruña, Lugo y Pontevedra.</p>
+                </div>
+              </li>
+            </ol>
+
+            <h3 class="subsection-title">Tecnologías e idiomas</h3>
+            <dl class="facts">
+              <dt>Lenguajes</dt>
+              <dd>Java, Python, SQL, C, C++, JavaScript, Bash</dd>
+              <dt>Backend</dt>
+              <dd>Spring Boot, APIs REST, PostgreSQL, Keycloak</dd>
+              <dt>Datos</dt>
+              <dd>Pentaho Data Integration, Grafana, Tableau, RapidMiner</dd>
+              <dt>Cloud y DevOps</dt>
+              <dd>Docker, Kubernetes, AWS, Terraform, Linux, Git</dd>
+              <dt>Idiomas</dt>
+              <dd>Castellano y gallego nativos. Inglés C1 (Cambridge C1 Advanced)</dd>
+            </dl>
+          </div>
+        </div>
+      </section>
+
+      <section class="section" id="sobre-mi" aria-labelledby="sobre-mi-titulo">
+        <div class="container">
+          <h2 class="section-title" id="sobre-mi-titulo">Sobre mí</h2>
+          <div class="section-body narrow prose">
+            <p>Soy de Lugo y vivo en Santiago desde que empecé la carrera.</p>
+            <p>
+              Empecé con Windows, me pasé a Debian con Hyprland al entrar en la carrera y ahora uso un MacBook, con una
+              configuración que imita aquel entorno todo lo que macOS deja.
+            </p>
+            <p>Fuera de la informática: gimnasio, esquí, pádel y viajar.</p>
+          </div>
+        </div>
+      </section>
+
+      <section class="section" id="contacto" aria-labelledby="contacto-titulo">
+        <div class="container">
+          <h2 class="section-title" id="contacto-titulo">Contacto</h2>
+          <div class="section-body narrow">
+            <p>Si tienes unas prácticas que encajen o quieres preguntarme por algún proyecto, escríbeme.</p>
+            <div class="email-row">
+              <a class="link email" href="mailto:adrianquiroga5@gmail.com">adrianquiroga5@gmail.com</a>
+              <button class="copy-button" type="button" data-copy="adrianquiroga5@gmail.com" hidden>Copiar correo</button>
+            </div>
+            <p class="copy-status small muted" role="status"></p>
+            <p class="links">
+              <a class="link" href="https://github.com/adrianql5">GitHub</a>
+              <a class="link" href="https://www.linkedin.com/in/adrianquirogalinares/">LinkedIn</a>
+            </p>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <div class="container">
+        <p>Adrián Quiroga Linares, <span data-year>2026</span>.</p>
+        <p>
+          Hecha con HTML, CSS y JavaScript.
+          <a class="link" href="https://github.com/adrianql5/adrianql5.github.io">Ver el código</a>
+        </p>
+      </div>
+    </footer>
   </body>
 </html>
